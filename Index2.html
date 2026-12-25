@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Shaadi Invitation</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{--green:#5c1230;--deep:#2b0617;--gold:#c9a24b;--light:#ecd592;--ivory:#fff4f1;--rose:#f08aa0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Cormorant Garamond',Georgia,serif;background:var(--deep);color:var(--green);font-size:19px;line-height:1.5}
+body.locked{overflow:hidden;height:100vh}
+main{max-width:480px;margin:auto;background:var(--ivory);overflow:hidden}
+h1,h2,h3,.script{font-family:'Great Vibes',cursive;font-weight:400;line-height:1.2}
+h2{font-size:46px;margin-bottom:18px}
+section{padding:64px 24px;text-align:center;position:relative}
+section.dark{background:radial-gradient(circle at 50% 0,#8a1f47,var(--deep) 75%);color:var(--ivory)}
+.dark h2{color:var(--light)}
+.rule{width:180px;margin:18px auto;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);position:relative}
+.rule::after{content:"";position:absolute;left:86px;top:-4px;width:8px;height:8px;background:var(--gold);transform:rotate(45deg)}
+.arabic{font-family:'Amiri',serif;font-size:28px;color:var(--light)}
+.arch{border:1px solid var(--gold);border-radius:220px 220px 14px 14px;padding:8px}
+.arch>div{border:1px solid var(--gold);border-radius:212px 212px 8px 8px;padding:70px 16px 36px}
+/* opening doors */
+#gate{position:fixed;inset:0;z-index:20;display:flex;perspective:1200px}
+.door{flex:1;background:repeating-linear-gradient(45deg,transparent 0 22px,#c9a24b22 22px 23px),repeating-linear-gradient(-45deg,transparent 0 22px,#c9a24b22 22px 23px),var(--green);border:6px double var(--gold);transition:transform 1.8s cubic-bezier(.7,0,.2,1)}
+.door.l{transform-origin:left}.door.r{transform-origin:right}
+#seal{position:absolute;left:50%;top:50%;translate:-50% -50%;width:150px;height:150px;border-radius:50%;border:4px double var(--deep);background:radial-gradient(circle at 35% 30%,#f6e6ac,var(--gold) 55%,#8c6a22);color:var(--deep);font:34px 'Great Vibes',cursive;cursor:pointer;box-shadow:0 10px 40px #000a;animation:pulse 2s infinite}
+#seal small{display:block;font:14px 'Cormorant Garamond',serif}
+.open .l{transform:rotateY(-105deg)}.open .r{transform:rotateY(105deg)}
+.open #seal{opacity:0;pointer-events:none;transition:.4s}
+@keyframes pulse{50%{box-shadow:0 0 0 16px #c9a24b33}}
+.petal{position:fixed;top:-20px;width:11px;height:15px;border-radius:80% 0;background:var(--rose);opacity:.6;pointer-events:none;z-index:10;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(60px,110vh) rotate(540deg)}}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+.hero h1{font-size:64px;color:var(--light)}
+.count{display:flex;gap:8px;justify-content:center;margin-top:24px}
+.count div{width:74px;border:1px solid var(--gold);border-radius:40px 40px 8px 8px;padding:16px 0 8px}
+.count b{display:block;font-size:30px;color:var(--light)}
+.count span{font-size:14px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;max-width:340px;margin:auto}
+.cal span{aspect-ratio:1;display:grid;place-items:center;border-radius:50%}
+.cal .ev{background:var(--green);color:var(--light);font-weight:600;box-shadow:0 0 0 2px var(--gold)}
+.event{margin-bottom:34px;background:#fff;border-radius:220px 220px 14px 14px}
+.event h3{font-size:52px}
+.event .icon{font-size:36px}
+.event.Mehndi{background:#fdf2cf}.event.Barat{background:#f9e3e4}.event.Walima{background:#e3f0e8}
+.btn{display:inline-block;margin:8px 4px;padding:11px 22px;border:1px solid var(--gold);border-radius:30px;background:var(--green);color:var(--ivory);font:inherit;font-size:17px;text-decoration:none;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.chips span{border:1px solid var(--gold);border-radius:30px;padding:6px 18px}
+#music{position:fixed;right:14px;bottom:14px;z-index:15;width:46px;height:46px;border-radius:50%;padding:0;margin:0}
+.reveal{opacity:0;transform:translateY(40px);transition:1s}
+.reveal.show{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* extra decoration */
+.hero h1,#month{background:linear-gradient(100deg,#c9a24b 20%,#fff6cf 40%,#c9a24b 60%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite;padding:0 8px}
+#month{background-image:linear-gradient(100deg,#7a1a3f 30%,#d4a84f 45%,#7a1a3f 60%);font:46px 'Great Vibes',cursive}
+@keyframes shine{to{background-position:-250% 0}}
+.garland{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:0 8px;pointer-events:none}
+.garland i{width:12px;background:radial-gradient(circle,#ffd35a 0 3px,#f28c18 4px 5.5px,transparent 6px) 0 0/12px 13px;transform-origin:top;animation:swing 3.5s ease-in-out infinite alternate}
+@keyframes swing{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.spark{position:absolute;color:var(--light);pointer-events:none;animation:twinkle 2.4s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1)}}
+.calbox{background:#fff;border:1px solid var(--gold);border-radius:180px 180px 18px 18px;padding:46px 12px 18px;margin-bottom:12px;box-shadow:0 14px 34px #5c123022}
+.cal span{opacity:0}
+.calbox.show .cal span{animation:pop .5s cubic-bezier(.3,1.8,.5,1) forwards;animation-delay:calc(var(--i)*35ms)}
+@keyframes pop{from{opacity:0;transform:scale(0) rotate(-90deg)}to{opacity:1;transform:none}}
+.cal .ev{position:relative}
+.calbox.show .cal .ev::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--rose);animation:ring 1.6s ease-out 1.8s infinite}
+.calbox.show .cal .ev::after{content:"❤";position:absolute;top:-9px;right:-3px;color:#e0486b;font-size:14px;animation:beat 1s ease-in-out infinite}
+@keyframes ring{to{transform:scale(1.7);opacity:0}}
+@keyframes beat{50%{transform:scale(1.45)}}
+.event{box-shadow:0 12px 30px #5c123022}
+.event .icon{animation:float 2.5s ease-in-out infinite alternate}
+@keyframes float{to{transform:translateY(-8px)}}
+</style>
+</head>
+<body class="locked">
+
+<div id="gate">
+  <div class="door l"></div><div class="door r"></div>
+  <button id="seal" type="button"><span data-t="initials"></span><small>Tap to open</small></button>
+</div>
+
+<main>
+<section class="dark hero">
+  <div class="arch"><div>
+    <p class="arabic" dir="rtl">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
+    <div class="rule"></div>
+    <p>Together with our families</p>
+    <h1><span data-t="bride"></span><br>&amp;<br><span data-t="groom"></span></h1>
+    <p data-t="heroLine"></p>
+  </div></div>
+</section>
+
+<section class="reveal">
+  <h2>You are invited</h2>
+  <p data-t="message"></p>
+  <div class="rule"></div>
+  <p class="script" style="font-size:34px" data-t="bride"></p><p data-t="brideParents"></p>
+  <p style="margin:12px">&amp;</p>
+  <p class="script" style="font-size:34px" data-t="groom"></p><p data-t="groomParents"></p>
+</section>
+
+<section class="dark reveal">
+  <h2>Counting down</h2>
+  <div class="count" id="count"></div>
+</section>
+
+<section class="reveal">
+  <h2>Save the date</h2>
+  <div class="calbox reveal">
+    <p id="month"></p><div class="rule"></div>
+    <div class="cal" id="cal"></div>
+  </div>
+</section>
+
+<section>
+  <h2>Celebrations</h2>
+  <div id="events"></div>
+</section>
+
+<section class="dark reveal">
+  <h2>Awaiting Eyes</h2>
+  <p>Eagerly waiting to welcome you</p><div class="rule"></div>
+  <div id="eyes"></div>
+</section>
+
+<section class="reveal">
+  <h2>Cousins' Squad</h2>
+  <p>Full dholki, full masti 💃🕺</p><div class="rule"></div>
+  <div class="chips" id="cousins"></div>
+</section>
+
+<section class="dark">
+  <p class="script" style="font-size:38px;color:var(--light)">Your prayers are our greatest gift</p>
+  <div class="rule"></div>
+  <p><span data-t="bride"></span> &amp; <span data-t="groom"></span></p>
+</section>
+</main>
+<button class="btn" id="music" type="button" aria-label="Play or pause music">♫</button>
+<audio id="song" src="music.mp3" loop preload="none"></audio>
+
+<script>
+const C = {
+  bride: "Tayyba",
+  groom: "Usman",
+  initials: "T & U",
+  brideParents: "Daughter of Mr. & Mrs. Muhammad Shahzad Awan",
+  groomParents: "Son of Mr. & Mrs. Zulfiqar",
+  heroLine: "March 2027 · Lahore",
+  message: "With the blessings of Allah, we request the honour of your presence as we celebrate the beginning of our forever.",
+  whatsapp: "923244802472",
+  events: [
+    {name:"Mehndi", icon:"🌼", date:"2027-03-18", time:"17:00", timeLabel:"5:00 PM – 10:00 PM", venue:"Kamboh Hall, Baba Azam Chowk, Ichra, Lahore", dress:"Festive Gold & Yellow"},
+    {name:"Barat",  icon:"🌹", date:"2027-03-19", time:"17:00", timeLabel:"5:00 PM – 10:00 PM", venue:"Parveen Mahal, Main Poonch Road, Samnabad, Lahore", dress:"Formal Maroon & Gold"},
+    {name:"Walima", icon:"✨", date:"2027-03-20", time:"14:00", timeLabel:"2:00 PM", venue:"Okara", dress:"Pastel Elegance"}
+  ],
+  eyes: [
+   "Dada Jaan & Dadi Jaan (Late)",
+    "Mr. & Mrs. Muhammad Shahzad",
+    "Mr. & Mrs. Muhammad Maqsood",
+    "Mr. & Mrs. Arshad",
+    "Mr. & Mrs. Sajid",
+    "Mr. Abid",
+    "Mr. & Mrs. Majid",
+    "Muhammad Sameer Jamal (Brother)",
+    "Areeba Shahzad (Sister)"
+  ],
+  cousins: ["Areeba","Noor Fatima","Meerab","Zainab","Nimra","Khadija","Amna","Iqra"]
+};
+
+const $ = id => document.getElementById(id);
+const el = (tag, text, cls) => { const e = document.createElement(tag); e.textContent = text || ""; if (cls) e.className = cls; return e; };
+const at = e => new Date(`${e.date}T${e.time}:00+05:00`);
+const fmt = (d, o) => d.toLocaleString("en-GB", {timeZone:"Asia/Karachi", ...o});
+
+document.querySelectorAll("[data-t]").forEach(n => { n.textContent = C[n.dataset.t] || ""; });
+
+C.events.forEach(e => {
+  const card = el("div", "", `arch event reveal ${e.name}`), box = el("div");
+  const map = el("a", "Get directions", "btn");
+  map.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(e.venue);
+  map.target = "_blank";
+  map.rel = "noopener noreferrer";
+  box.append(
+    el("p", e.icon, "icon"),
+    el("h3", e.name),
+    el("p", fmt(at(e), {weekday:"long", day:"numeric", month:"long", year:"numeric"})),
+    el("p", "🕰 " + (e.timeLabel || fmt(at(e), {hour:"numeric", minute:"2-digit", hour12:true}))),
+    el("p", "📍 " + e.venue)
+  );
+  
+  box.append(map);
+  card.append(box);
+  $("events").append(card);
+  if ($("which")) $("which").append(el("option", e.name));
+});
+C.eyes.forEach(n => $("eyes").append(el("p", n)));
+C.cousins.forEach(n => $("cousins").append(el("span", n)));
+
+const [y, m] = C.events[0].date.split("-").map(Number);
+$("month").textContent = new Date(y, m-1, 1).toLocaleString("en-GB", {month:"long", year:"numeric"});
+"SMTWTFS".split("").forEach(d => $("cal").append(el("span", d)));
+for (let i = 0; i < new Date(y, m-1, 1).getDay(); i++) $("cal").append(el("span"));
+const marked = C.events.map(e => Number(e.date.slice(8)));
+for (let d = 1; d <= new Date(y, m, 0).getDate(); d++) $("cal").append(el("span", d, marked.includes(d) ? "ev" : ""));
+[...$("cal").children].forEach((c, i) => c.style.setProperty("--i", i));
+
+const hero = document.querySelector(".hero"), garland = el("div", "", "garland");
+[190,120,80,50,36,36,50,80,120,190].forEach((h, i) => {
+  const g = el("i"); g.style.cssText = `height:${h}px;animation-delay:${-i*.4}s`; garland.append(g);
+});
+hero.append(garland);
+document.querySelectorAll(".dark").forEach(sec => {
+  for (let i = 0; i < 14; i++) {
+    const x = el("span", "✦", "spark");
+    x.style.cssText = `left:${Math.random()*94}%;top:${Math.random()*94}%;font-size:${8+Math.random()*10}px;animation-delay:${-Math.random()*3}s`;
+    sec.append(x);
+  }
+});
+
+function tick(){
+  let s = Math.max(0, Math.floor((at(C.events[0]) - Date.now()) / 1000));
+  const parts = [["Days", s/86400], ["Hours", s%86400/3600], ["Mins", s%3600/60], ["Secs", s%60]];
+  $("count").replaceChildren(...parts.map(([label, v]) => {
+    const d = el("div"); d.append(el("b", Math.floor(v)), el("span", label)); return d;
+  }));
+}
+tick(); setInterval(tick, 1000);
+
+if ($("ics")) {
+  $("ics").onclick = () => {
+    const z = d => d.toISOString().replace(/[-:]|\.\d{3}/g, "");
+    const body = C.events.map((e, i) => ["BEGIN:VEVENT", `UID:${i}-${e.date}@shaadi`, `DTSTAMP:${z(new Date())}`,
+      `DTSTART:${z(at(e))}`, `DTEND:${z(new Date(+at(e) + 3*36e5))}`,
+      `SUMMARY:${C.bride} & ${C.groom} - ${e.name}`, `LOCATION:${e.venue.replace(/,/g, "\\,")}`, "END:VEVENT"].join("\r\n")).join("\r\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//shaadi//EN\r\n${body}\r\nEND:VCALENDAR`], {type:"text/calendar"}));
+    a.download = "wedding.ics"; a.click();
+  };
+}
+
+if ($("rsvp")) {
+  $("rsvp").onsubmit = ev => {
+    ev.preventDefault();
+    const text = `Assalam o Alaikum! ${$("guest").value} will attend (${$("which").value}), guests: ${$("num").value}. InshaAllah!`;
+    window.open(`https://wa.me/${C.whatsapp}?text=${encodeURIComponent(text)}`, "_blank");
+  };
+}
+
+const song = $("song");
+let ctx, timer, playing = false, step = 0;
+function note(freq, delay = 0, len = 1.6, vol = .12){
+  const t = ctx.currentTime + delay, o = ctx.createOscillator(), g = ctx.createGain();
+  o.type = "triangle"; o.frequency.value = freq;
+  g.gain.setValueAtTime(0, t);
+  g.gain.linearRampToValueAtTime(vol, t + .02);
+  g.gain.exponentialRampToValueAtTime(.001, t + len);
+  o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + len);
+}
+function melody(){
+  ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+  ctx.resume();
+  [1047, 1319, 1568, 2093].forEach((f, i) => note(f, i * .12, 1.2, .08));
+  const tune = [523,659,784,880,784,659,587,659, 523,587,659,784,659,587,523,392];
+  timer = setInterval(() => {
+    note(tune[step % tune.length]);
+    if (step % 4 === 0) note(step % 8 ? 196 : 262, 0, 2.4, .07);
+    step++;
+  }, 450);
+}
+function play(){
+  playing = true; $("music").textContent = "♫";
+  song.play().catch(() => { if (playing && !timer) melody(); });
+}
+function pause(){
+  playing = false; $("music").textContent = "🔇";
+  song.pause(); clearInterval(timer); timer = null;
+  if (ctx) ctx.suspend();
+}
+$("music").onclick = () => playing ? pause() : play();
+document.addEventListener("visibilitychange", () => { if (document.hidden && playing) pause(); });
+
+const io = new IntersectionObserver(list => list.forEach(x => x.isIntersecting && x.target.classList.add("show")), {threshold:.12});
+document.querySelectorAll(".reveal").forEach(n => io.observe(n));
+
+$("seal").onclick = () => {
+  $("gate").classList.add("open");
+  play();
+  setTimeout(() => { $("gate").remove(); document.body.classList.remove("locked"); }, 1900);
+  for (let i = 0; i < 16; i++) {
+    const p = el("i", "", "petal");
+    p.style.cssText = `left:${Math.random()*100}%;animation-duration:${7+Math.random()*7}s;animation-delay:${Math.random()*6}s`;
+    document.body.append(p);
+  }
+};
+</script>
+</body>
+</html>
